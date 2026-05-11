@@ -1,0 +1,31 @@
+my_data_process_eth.py:制作我自己的eth数据集的pkl文件
+
+my_data_process.py:制作我自己用d435i相机采集的数据集里提取出的轨迹的pkl文件
+
+my_train_for_eth.py:我自己的训练代码，读取的是自己制作的pkl文件,最外层的那个脚本,运行代码如下：
+conda activate STGlow
+cd code/STGlow-UAV/STGlow(1)/STGlow
+python tools/my_train_for_eth.py --config_file "/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/configs/stglow_ETH.yml"
+
+
+test_for_eth_ucy.py：已经被我改成自己的了
+
+输入轨迹用已训练好的模型进行预测
+my_predict.py:主函数入口
+//需要的轨迹格式如下：
+            "target_id": ped_id,
+            "self_traj_full": self_traj_full,//（position_x,position_y,v_x,v_y,a_x,a_y）
+            "neighbor_count": len(neighbor_trajs_full),
+            "neighbor_trajs_full": neighbor_trajs_full
+
+
+my_data_predict.py：具体实现预测的地方
+
+
+my_data_process.py:eth的数据用来训练模型的制作pkl文件的代码
+
+my_data_process copy-2\my_data_process copy-1是我的轨迹处理比较简单的，1是美极鲜轨迹平滑的，2是简单平滑的
+
+
+my_predict_c++.py:是与c++进行通信的入口,运行代码如下：
+/home/pc/anaconda3/envs/STGlow/bin/python "/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/my_predict.py" --config_file "/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/configs/stglow_ETH.yml"

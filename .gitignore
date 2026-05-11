@@ -1,0 +1,89 @@
+# Python cache / bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+
+# IDE / editor files
+.idea/
+.vscode/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Machine-learning checkpoints and serialized datasets
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+
+# Dataset / generated tabular data
+*.csv
+*.tsv
+
+# Media, rendered plots, and generated reports
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.avi
+*.mp4
+*.docx
+
+# Archives and packaged outputs
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Project-specific generated outputs and datasets
+vis_out/
+traj_algorithm_report_render/
+预测/
+实验轨迹/
+轨迹预测训练集*/
+轨迹预测验证集*/
+STGlow(1)/STGlow/result/
+STGlow(1)/STGlow/best_predictions/
+STGlow(1)/STGlow/processed/
+STGlow(1)/STGlow/testdata/
+STGlow(1)/STGlow/ETH_UCY/
+STGlow(1)/STGlow/datasets/**/*.pkl
+数据集处理/eth/
+数据集处理/ucy/
+数据集处理/VisDrone_converted_csv/**/*.csv
+**/VisDrone_converted_csv/*.txt
+**/VisDrone_converted_csv/original/
+**/VisDrone_converted_csv/renamed/
+**/VisDrone_converted_csv/**/test_original/
+**/VisDrone_converted_csv/**/test_renamed/
+**/IntentionInferencer/datasets/
+**/*IntentionInferencer/datasets/
+STGlow(1)/smooth_trajectory.txt

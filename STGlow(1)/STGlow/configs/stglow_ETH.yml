@@ -1,0 +1,48 @@
+PROJECT: 'stglow_eth'
+VISUALIZE: True
+CKPT_DIR: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/result/best_model/Epoch_244.pth'
+# CKPT_DIR: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/result/best_model/Epoch_072.pth'
+# CKPT_DIR: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/result/best_model/Epoch_0777.pth'
+OUT_DIR: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/result/model'
+DEVICE: 'cuda'
+METHOD: 'STGlow'
+MODEL:
+  DEVICE: 'cuda'
+  IMG_SIZE: (256,256)
+  BEST_OF_MANY: True
+  K: 20
+  LATENT_DIST: 'gaussian'
+  LATENT_DIM: 32
+
+  INPUT_LEN: 60
+  
+  PRED_LEN: 30 # input and pred_len is defined in 30FPS
+  GLOBAL_INPUT_DIM: 6
+  DEC_OUTPUT_DIM: 2
+  DROPOUT: 0.25
+
+  WITH_FLOW: False
+  GRAPHORMER_ENCODE: False   # FIXME default True
+  ENC_CONCAT_TYPE: 'average'
+  INPUT_EMBED_SIZE: 256
+  FLOW_EMBED_SIZE: 256
+  FLOW_HIDDEN_SIZE: 256
+  ENC_HIDDEN_SIZE: 256
+  DEC_INPUT_SIZE: 256
+  DEC_HIDDEN_SIZE: 256
+  PT_DIR: ''
+DATASET:
+  NAME: 'eth'
+  ETH_CONFIG: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/configs/ETH_UCY.json'
+  ROOT: '../ETH_UCY'
+  TRAJECTORY_PATH: '/home/pc/code/STGlow-UAV/STGlow(1)/STGlow/processed'
+DATALOADER:
+  NUM_WORKERS: 0
+SOLVER:
+  MAX_EPOCH: 500
+  BATCH_SIZE: 16
+  LR: 0.001
+  scheduler: 'cosine'
+  GAMMA: 0.999
+TEST:
+  BATCH_SIZE: 16
